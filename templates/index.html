@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ university.short_name }} Information Chatbot (unofficial)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="chat">
+    <header>
+      <div>
+        <h1>{{ university.name }}</h1>
+        <p>Unofficial student project</p>
+      </div>
+      <button id="clear" type="button">New chat</button>
+    </header>
+
+    <section id="messages" role="log" aria-live="polite" aria-label="Conversation"></section>
+
+    <form id="form">
+      <label class="visually-hidden" for="input">Your question</label>
+      <input id="input" type="text" maxlength="500" autocomplete="off"
+             placeholder="Ask about admissions, fees, hostels…" autofocus>
+      <button id="send" type="submit">Send</button>
+    </form>
+    <footer>
+      Not affiliated with {{ university.short_name }}. Information checked {{ university.last_checked }};
+      confirm at <a href="{{ university.website }}">{{ university.website | replace("https://www.", "") }}</a>.
+    </footer>
+  </main>
+  <script>window.UNIVERSITY = {{ university.short_name | tojson }};</script>
+  <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>
